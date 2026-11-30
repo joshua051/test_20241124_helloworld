@@ -17,6 +17,8 @@
   form.method='POST';
   form.action=action;
   form.enctype='application/x-www-form-urlencoded';
+  var rp = qs.get('rp');
+  if(rp){ form.referrerPolicy = rp; }
   qs.forEach(function(v,k){
     if(k.indexOf('f_')===0){
       var i=document.createElement('input');
